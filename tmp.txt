@@ -5,7 +5,6 @@ Here is a quick, simple **Apache Pig** run using `/user/maria_dev/ai_jobs/ai_job
 1. **Open your terminal** (`10.118.198.188:4200`) and create a clean Pig script `ai_jobs_summary.pig` that reads from `/user/maria_dev/ai_jobs/ai_jobs_market_2025_2026.csv` in HDFS:
 ```bash
 
-cat << 'EOF' > ai_jobs_summary.pig:
 cat << 'EOF' > ai_jobs_summary.pig
 raw_jobs = LOAD '/user/maria_dev/ai_jobs/ai_jobs_market_2025_2026.csv' USING PigStorage(',') AS (job_id:chararray, job_title:chararray, job_category:chararray, experience_level:chararray, years_of_experience:chararray, education_required:chararray, annual_salary_usd:chararray, salary_min_usd:chararray, salary_max_usd:chararray, city:chararray, country:chararray, remote_work:chararray, company_size:chararray, industry:chararray, required_skills:chararray, ai_salary_premium_pct:chararray, demand_score:chararray, demand_growth_yoy_pct:chararray, benefits_score_10:chararray, posting_year:chararray, posting_month:chararray, is_senior:chararray, is_remote_friendly:chararray, is_llm_role:chararray, salary_tier:chararray);
 clean_jobs = FILTER raw_jobs BY job_id != 'job_id' AND job_category IS NOT NULL;
