@@ -1,9 +1,10 @@
 %spark2.sql
 SELECT
-  job_category,
-  COUNT(*) AS job_count,
-  ROUND(AVG(annual_salary_usd), 0) AS avg_salary
+  remote_work,
+  COUNT(*) AS total_jobs,
+  ROUND(AVG(annual_salary_usd), 0) AS avg_salary,
+  ROUND(AVG(demand_score), 1) AS avg_demand_score
 FROM ai_jobs_view
-WHERE job_category IS NOT NULL
-GROUP BY job_category
-ORDER BY job_count DESC
+WHERE remote_work IS NOT NULL
+GROUP BY remote_work
+ORDER BY total_jobs DESC
