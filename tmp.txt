@@ -1,9 +1,9 @@
-%spark2
-val jobsDF = spark.read
-  .option("header", "true")
-  .option("inferSchema", "true")
-  .csv("/user/maria_dev/ai_jobs/ai_jobs_market_2025_2026.csv")
-
-jobsDF.createOrReplaceTempView("ai_jobs_view")
-jobsDF.printSchema()
-println(s"Total rows: ${jobsDF.count()}")
+%spark2.sql
+SELECT
+  job_category,
+  COUNT(*) AS job_count,
+  ROUND(AVG(annual_salary_usd), 0) AS avg_salary
+FROM ai_jobs_view
+WHERE job_category IS NOT NULL
+GROUP BY job_category
+ORDER BY job_count DESC
